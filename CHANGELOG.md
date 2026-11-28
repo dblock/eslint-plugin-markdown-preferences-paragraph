@@ -2,6 +2,7 @@
 
 ## 0.3.1 (Next)
 
+- [#23](https://github.com/dblock/eslint-plugin-markdown-preferences-paragraph/pull/23): Upgrade `eslint-plugin-markdown-preferences` to 0.44.0 and drop its `@eslint/markdown` override - [@dblock](https://github.com/dblock).
 - Your contribution here.
 
 ## 0.3.0 (2026/11/26)
