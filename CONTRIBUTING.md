@@ -4,7 +4,7 @@ Read [Design](DESIGN.md) and [Automated Contributor Instructions](AGENTS.md). Th
 
 ## Setup and Validation
 
-Use Node.js `26.13.0` from `.nvmrc` for development and npm. The package supports Node.js `^22.13.0 || >=24.0.0`, ESLint `^9.39.0 || ^10.0.0`, and `@eslint/markdown ^8.0.0 || ^9.0.0`. Development installs `@eslint/markdown` 9. Because the pinned `eslint-plugin-prose-spellcheck` does not yet declare 9 in its peer range, a `package.json` `overrides` entry lets only that development dependency use the root `@eslint/markdown`; the packed-consumer test mirrors the overrides for its third-party plugins. npm applies overrides only in this project, so consumers are unaffected; remove each override once its upstream peer range includes 9. Documentation spelling tools require Node.js 22.18 on the 22.x line or Node.js 24 or later; the compatibility test matrix exercises the package's lower runtime minimum without running those tools there. Recheck stable releases when selecting or updating dependencies while preserving supported-runtime compatibility.
+Use Node.js `26.13.0` from `.nvmrc` for development and npm. The package supports Node.js `^22.13.0 || >=24.0.0`, ESLint `^9.39.0 || ^10.0.0`, and `@eslint/markdown ^8.0.0 || ^9.0.0`. Development installs `@eslint/markdown` 9, which every development dependency's peer range includes, so no `overrides` are needed. Documentation spelling tools require Node.js 22.18 on the 22.x line or Node.js 24 or later; the compatibility test matrix exercises the package's lower runtime minimum without running those tools there. Recheck stable releases when selecting or updating dependencies while preserving supported-runtime compatibility.
 
 ```sh
 npm ci
