@@ -4,7 +4,7 @@ Use **Actions > Release > Run workflow** on `master` only after explicit release
 
 ## Release Tooling
 
-The manual caller in `.github/workflows/release.yml` uses [npm-package-release](https://github.com/dblock/npm-package-release) `v0.6.0`, matching the exact development dependency. Upgrade the dependency and reusable workflow together. Release validation uses Node.js 26.13.1 and npm 12.2.3; the plugin's public runtime requirements are unchanged.
+The manual caller in `.github/workflows/release.yml` uses [npm-package-release](https://github.com/dblock/npm-package-release) `v0.6.0`, matching the exact development dependency. Upgrade the dependency and reusable workflow together. Release validation uses Node.js 26.14.0 and npm 12.2.3; the plugin's public runtime requirements are unchanged.
 
 `npr.config.js` selects `IntrideaChangelog` for `## <version> (Next)` and `- Your contribution here.`. Its preparation hook updates only the README Installation section to the released version; next-development preparation leaves that pin unchanged. Default validation runs `npm test` and `npm run lint`. The artifact validator runs `npm run package:check` with `PACKAGE_ARCHIVE` pointing at the exact retained archive, exercising installed ESLint check/fix/stability fixtures rather than rebuilding it.
 
