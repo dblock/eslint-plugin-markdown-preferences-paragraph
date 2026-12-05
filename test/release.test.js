@@ -63,6 +63,6 @@ test("the release configuration preserves README pins and validates the retained
   assert.equal(JSON.parse(await project.remoteFile("master", "package.json")).version, "0.2.3");
   const archive = await readFile(project.publisher.archive(manifest.name, released));
   assert.deepEqual(archive, await readFile(project.host.archive(manifest.name, released)));
-  assert.deepEqual(archive, await readFile(join(project.artifacts, result.artifact.filename)));
+  assert.deepEqual(archive, await readFile(join(project.artifacts, result.artifacts[0].filename)));
   assert.equal(await project.git("status", "--porcelain"), "");
 });
